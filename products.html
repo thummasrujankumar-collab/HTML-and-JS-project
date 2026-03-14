@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Alcohol Store</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background:#f4f4f4;
+font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+/* Navbar */
+
+.navbar{
+background:#5a0a15;
+}
+
+.navbar a{
+color:white !important;
+font-weight:bold;
+margin-left:15px;
+}
+
+/* Product Grid */
+
+.product-grid{
+padding:40px;
+}
+
+.card img{
+height:200px;
+object-fit:cover;
+}
+
+.qty{
+display:flex;
+justify-content:center;
+gap:10px;
+margin-top:10px;
+}
+
+.qty input{
+width:60px;
+text-align:center;
+}
+
+.price{
+font-weight:bold;
+color:#5a0a15;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+<div class="container">
+
+<a class="navbar-brand">Wine Mart</a>
+
+<div>
+<a href="home.html">Home</a>
+<a href="products.html">Products</a>
+<a href="cart.html">Cart</a>
+<a href="contact.html">Contact</a>
+</div>
+
+</div>
+
+</nav>
+
+<div class="container product-grid">
+
+<div class="row g-4">
+
+<!-- WHISKEY -->
+
+<div class="col-md-3">
+<div class="card">
+
+<img src="whiskey.jpg">
+
+<div class="card-body text-center">
+
+<h5>Whiskey</h5>
+
+<select class="form-select mb-2 brand-select" onchange="updatePrice(this)">
+<option value="40">Jack Daniels - $40</option>
+<option value="50">Jameson - $50</option>
+<option value="60">Chivas Regal - $60</option>
+</select>
+
+<p class="price">$40</p>
+
+<div class="qty">
+<button class="btn btn-outline-secondary" onclick="decrease(this)">-</button>
+<input type="number" value="1" min="1" class="form-control text-center">
+<button class="btn btn-outline-secondary" onclick="increase(this)">+</button>
+</div>
+
+<button class="btn btn-success mt-3" onclick="addToCart(this)">Add to Cart</button>
+
+</div>
+</div>
+</div>
+
+
+<!-- WINE -->
+
+<div class="col-md-3">
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3">
+
+<div class="card-body text-center">
+
+<h5>Wine</h5>
+
+<select class="form-select mb-2 brand-select" onchange="updatePrice(this)">
+<option value="25">Sula - $25</option>
+<option value="30">Fratelli - $30</option>
+<option value="35">Jacob's Creek - $35</option>
+</select>
+
+<p class="price">$25</p>
+
+<div class="qty">
+<button class="btn btn-outline-secondary" onclick="decrease(this)">-</button>
+<input type="number" value="1" min="1" class="form-control text-center">
+<button class="btn btn-outline-secondary" onclick="increase(this)">+</button>
+</div>
+
+<button class="btn btn-success mt-3" onclick="addToCart(this)">Add to Cart</button>
+
+</div>
+</div>
+</div>
+
+
+<!-- RUM -->
+
+<div class="col-md-3">
+<div class="card">
+
+<img src="Screenshot_11-3-2026_112242_www.bing.com (1).jpeg">
+
+<div class="card-body text-center">
+
+<h5>Rum</h5>
+
+<select class="form-select mb-2 brand-select" onchange="updatePrice(this)">
+<option value="30">Bacardi - $30</option>
+<option value="35">Captain Morgan - $35</option>
+<option value="28">Old Monk - $28</option>
+</select>
+
+<p class="price">$30</p>
+
+<div class="qty">
+<button class="btn btn-outline-secondary" onclick="decrease(this)">-</button>
+<input type="number" value="1" min="1" class="form-control text-center">
+<button class="btn btn-outline-secondary" onclick="increase(this)">+</button>
+</div>
+
+<button class="btn btn-success mt-3" onclick="addToCart(this)">Add to Cart</button>
+
+</div>
+</div>
+</div>
+
+
+<!-- GIN -->
+
+<div class="col-md-3">
+<div class="card">
+
+<img src="Sterling+Gin+Bottle+Glass+Alcohol_ (1).webp">
+
+<div class="card-body text-center">
+
+<h5>Gin</h5>
+
+<select class="form-select mb-2 brand-select" onchange="updatePrice(this)">
+<option value="28">Bombay Sapphire - $28</option>
+<option value="32">Tanqueray - $32</option>
+<option value="36">Hendrick's - $36</option>
+</select>
+
+<p class="price">$28</p>
+
+<div class="qty">
+<button class="btn btn-outline-secondary" onclick="decrease(this)">-</button>
+<input type="number" value="1" min="1" class="form-control text-center">
+<button class="btn btn-outline-secondary" onclick="increase(this)">+</button>
+</div>
+
+<button class="btn btn-success mt-3" onclick="addToCart(this)">Add to Cart</button>
+
+</div>
+</div>
+</div>
+
+
+<!-- BRANDY -->
+
+<div class="col-md-3">
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1609951651556-5334e2706168">
+
+<div class="card-body text-center">
+
+<h5>Brandy</h5>
+
+<select class="form-select mb-2 brand-select" onchange="updatePrice(this)">
+<option value="35">Mansion House - $35</option>
+<option value="33">Honey Bee - $33</option>
+<option value="38">McDowell's - $38</option>
+</select>
+
+<p class="price">$35</p>
+
+<div class="qty">
+<button class="btn btn-outline-secondary" onclick="decrease(this)">-</button>
+<input type="number" value="1" min="1" class="form-control text-center">
+<button class="btn btn-outline-secondary" onclick="increase(this)">+</button>
+</div>
+
+<button class="btn btn-success mt-3" onclick="addToCart(this)">Add to Cart</button>
+
+</div>
+</div>
+</div>
+
+
+<!-- VODKA -->
+
+<div class="col-md-3">
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1584225064785-c62a8b43d148">
+
+<div class="card-body text-center">
+
+<h5>Vodka</h5>
+
+<select class="form-select mb-2 brand-select" onchange="updatePrice(this)">
+<option value="32">Smirnoff - $32</option>
+<option value="40">Absolut - $40</option>
+<option value="50">Grey Goose - $50</option>
+</select>
+
+<p class="price">$32</p>
+
+<div class="qty">
+<button class="btn btn-outline-secondary" onclick="decrease(this)">-</button>
+<input type="number" value="1" min="1" class="form-control text-center">
+<button class="btn btn-outline-secondary" onclick="increase(this)">+</button>
+</div>
+
+<button class="btn btn-success mt-3" onclick="addToCart(this)">Add to Cart</button>
+
+</div>
+</div>
+</div>
+
+
+<!-- MOCKTAIL -->
+
+<div class="col-md-3">
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87">
+
+<div class="card-body text-center">
+
+<h5>Mocktail</h5>
+
+<select class="form-select mb-2 brand-select" onchange="updatePrice(this)">
+<option value="15">Virgin Mojito - $15</option>
+<option value="18">Fruit Punch - $18</option>
+<option value="20">Blue Lagoon - $20</option>
+</select>
+
+<p class="price">$15</p>
+
+<div class="qty">
+<button class="btn btn-outline-secondary" onclick="decrease(this)">-</button>
+<input type="number" value="1" min="1" class="form-control text-center">
+<button class="btn btn-outline-secondary" onclick="increase(this)">+</button>
+</div>
+
+<button class="btn btn-success mt-3" onclick="addToCart(this)">Add to Cart</button>
+
+</div>
+</div>
+</div>
+
+
+<!-- COCKTAIL -->
+
+<div class="col-md-3">
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1575023782549-62ca0d244b39">
+
+<div class="card-body text-center">
+
+<h5>Cocktail</h5>
+
+<select class="form-select mb-2 brand-select" onchange="updatePrice(this)">
+<option value="18">Margarita - $18</option>
+<option value="20">Cosmopolitan - $20</option>
+<option value="22">Martini - $22</option>
+</select>
+
+<p class="price">$18</p>
+
+<div class="qty">
+<button class="btn btn-outline-secondary" onclick="decrease(this)">-</button>
+<input type="number" value="1" min="1" class="form-control text-center">
+<button class="btn btn-outline-secondary" onclick="increase(this)">+</button>
+</div>
+
+<button class="btn btn-success mt-3" onclick="addToCart(this)">Add to Cart</button>
+
+</div>
+</div>
+</div>
+
+
+</div>
+</div>
+
+
+<script>
+
+function increase(btn){
+let input = btn.parentElement.querySelector("input");
+input.value = parseInt(input.value) + 1;
+}
+
+function decrease(btn){
+let input = btn.parentElement.querySelector("input");
+if(input.value > 1){
+input.value = parseInt(input.value) - 1;
+}
+}
+
+function updatePrice(select){
+let price = select.value;
+let card = select.closest(".card");
+card.querySelector(".price").innerText = "$" + price;
+}
+
+function addToCart(btn){
+
+let card = btn.closest(".card");
+
+let brand = card.querySelector(".brand-select").selectedOptions[0].text;
+
+let price = card.querySelector(".brand-select").value;
+
+let qty = card.querySelector("input").value;
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+cart.push({
+name:brand,
+price:price,
+qty:qty
+});
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+alert("Item added to cart");
+
+}
+
+</script>
+
+</body>
+</html>
+```

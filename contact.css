@@ -1,0 +1,114 @@
+/* --- CSS RESET & DEFAULTS --- */
+* {
+    box-sizing: border-box; /* Crucial for float layouts */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+}
+
+/* --- HEADER & NAV --- */
+header {
+    background-color: #2c3e50;
+    color: #ffffff;
+    padding: 30px 0;
+    text-align: center;
+}
+
+nav {
+    background-color: #34495e;
+    text-align: center;
+    border-bottom: 4px solid #e67e22;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline-block; /* Replaces Flex */
+}
+
+nav ul li a {
+    display: block;
+    padding: 15px 25px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    background-color: #e67e22;
+}
+
+/* --- LAYOUT CONTAINERS --- */
+.container {
+    width: 80%;
+    margin: 20px auto;
+    background: white;
+    padding: 30px;
+    overflow: hidden; /* Clears the floats inside */
+}
+
+.column-half {
+    width: 48%;
+    float: left;
+    margin-right: 4%;
+}
+
+.column-third {
+    width: 31.33%;
+    float: left;
+    margin-right: 2%;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #fff;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+/* Remove margin from the last item in a row */
+.last {
+    margin-right: 0;
+}
+
+/* --- CONTENT STYLES --- */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.footer {
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+    clear: both; /* Ensures it sits below floats */
+}
+
+/* --- FORM STYLES --- */
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #e67e22;
+    color: white;
+    padding: 10px 30px;
+    border: none;
+    cursor: pointer;
+}
+#G1{
+    display-grid
+}

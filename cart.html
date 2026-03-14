@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cart</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background:#f4f4f4;
+font-family:Arial;
+
+margin:0;
+}
+
+/* Header */
+
+header{
+background:#5a0a15;
+color:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header h2{
+margin:0;
+}
+
+header a{
+background:white;
+color:#5a0a15;
+padding:8px 15px;
+border-radius:6px;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* Cart Container */
+
+.cart-container{
+margin-top:40px;
+}
+
+/* Table styling */
+
+table{
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+
+th{
+background:#5a0a15;
+color:white;
+}
+
+/* Total box */
+
+.total-box{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 2px 8px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+.total-box h3{
+color:#5a0a15;
+}
+
+/* Checkout button */
+
+.checkout-btn{
+background:#5a0a15;
+color:white;
+border:none;
+padding:10px;
+width:100%;
+border-radius:6px;
+font-weight:bold;
+}
+
+.checkout-btn:hover{
+background:#7a0d1d;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h2>Your Cart</h2>
+<a href="home.html">Continue Shopping</a>
+</header>
+
+<div class="container cart-container">
+
+<div class="row">
+
+<div class="col-md-8">
+
+<table class="table table-bordered">
+
+<thead>
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Quantity</th>
+<th>Total</th>
+</tr>
+</thead>
+
+<tbody id="cartItems"></tbody>
+
+</table>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="total-box">
+
+<h4>Order Summary</h4>
+
+<hr>
+
+<h3 id="grandTotal"></h3>
+
+<button class="checkout-btn">
+Proceed to Checkout
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let table = document.getElementById("cartItems");
+
+let total = 0;
+
+cart.forEach(item => {
+
+let row = `
+<tr>
+<td>${item.name}</td>
+<td>$${item.price}</td>
+<td>${item.qty}</td>
+<td>$${item.price * item.qty}</td>
+</tr>
+`;
+
+table.innerHTML += row;
+
+total += item.price * item.qty;
+
+});
+
+document.getElementById("grandTotal").innerText =
+"Total: $" + total;
+
+</script>
+
+</body>
+</html>
+```
